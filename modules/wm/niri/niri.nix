@@ -53,6 +53,9 @@
             mouse = {
               accel-profile = "flat";
             };
+            touchpad = {
+              natural-scroll = _: { };
+            };
           };
 
           layout = {

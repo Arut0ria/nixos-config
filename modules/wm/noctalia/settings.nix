@@ -27,14 +27,14 @@
           default = "Departure Mono";
         };
 
-        configDir = lib.mkOptions {
+        configDir = lib.mkOption {
           type = lib.types.str;
           default = "/tmp/noctalia";
         };
       };
 
       config = {
-        outOfStoreConfig = configDir;
+        outOfStoreConfig = config.configDir;
         autoCopyConfig = true;
         plugins = {
           sources = [
@@ -117,7 +117,7 @@
             mouseWheelWrap = true;
             outerCorners = true;
             position = "top";
-            reverseScroll = false;
+            reverseScroll = true;
             rightClickAction = "controlCenter";
             rightClickCommand = "";
             rightClickFollowMouse = true;
@@ -138,22 +138,6 @@
             widgetSpacing = 6;
             widgets = {
               center = [
-                {
-                  compactMode = false;
-                  hideMode = "hidden";
-                  hideWhenIdle = false;
-                  id = "MediaMini";
-                  maxWidth = 512;
-                  panelShowAlbumArt = true;
-                  scrollingMode = "always";
-                  showAlbumArt = true;
-                  showArtistFirst = true;
-                  showProgressRing = false;
-                  showVisualizer = true;
-                  textColor = "none";
-                  useFixedWidth = false;
-                  visualizerType = "mirrored";
-                }
               ];
               left = [
                 {
@@ -233,6 +217,22 @@
                 }
               ];
               right = [
+                {
+                  compactMode = false;
+                  hideMode = "hidden";
+                  hideWhenIdle = false;
+                  id = "MediaMini";
+                  maxWidth = 512;
+                  panelShowAlbumArt = true;
+                  scrollingMode = "always";
+                  showAlbumArt = true;
+                  showArtistFirst = true;
+                  showProgressRing = false;
+                  showVisualizer = true;
+                  textColor = "none";
+                  useFixedWidth = false;
+                  visualizerType = "mirrored";
+                }
                 {
                   blacklist = [ ];
                   chevronColor = "none";
@@ -445,7 +445,7 @@
             lockScreenTint = 0;
             passwordChars = false;
             radiusRatio = 1;
-            reverseScroll = false;
+            reverseScroll = true;
             scaleRatio = 1;
             screenRadiusRatio = 1;
             shadowDirection = "bottom";

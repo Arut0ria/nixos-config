@@ -1,26 +1,33 @@
-{ self
-, inputs
-, ...
+{
+  self,
+  inputs,
+  ...
 }:
 {
   flake.nixosModules.nixos-laptop-configuration =
-    { pkgs
-    , config
-    , lib
-    , ...
+    {
+      pkgs,
+      config,
+      lib,
+      ...
     }:
     let
       inherit (config) me;
+      zsh = (
+        self.packages.${pkgs.stdenv.hostPlatform.system}.zsh.wrap {
+          zsh-char-size = 12 * 1.33;
+        }
+      );
     in
     {
       imports = with self.nixosModules; [
         # Modules
-        stylix-base-config
-        stylix-font-config
-        stylix-plasma-config
-
-        kwin-effects-forceblur-overlay
-        plasma-kde-config
+        # stylix-base-config
+        # stylix-font-config
+        # stylix-plasma-config
+        #
+        # kwin-effects-forceblur-overlay
+        # plasma-kde-config
 
         french-locale
 
@@ -104,9 +111,10 @@
       environment.systemPackages = lib.mkMerge [
         (with self.packages.${pkgs.stdenv.hostPlatform.system}; [
           getagal
-          zsh
           neovim
         ])
+
+        [ zsh ]
 
         (with pkgs; [
           git
@@ -179,7 +187,8 @@
             "libvirtd"
           ];
 
-          shell = self.packages.${pkgs.stdenv.hostPlatform.system}.zsh;
+          shell = zsh;
+          # shell = self.packages.${pkgs.stdenv.hostPlatform.system}.zsh;
           ignoreShellProgramCheck = true;
         };
       };
@@ -207,32 +216,35 @@
       };
 
       security.polkit.enable = true;
+      # stylix.fonts.sizes.applications = lib.mkForce 11;
+      # stylix.fonts.sizes.terminal = lib.mkForce 10;
 
-      # specialisation = {
-      #   kde.configuration = {
-      #     imports = with self.nixosModules; [
-      #       stylix-base-config
-      #       stylix-font-config
-      #       stylix-plasma-config
-      #
-      #       kwin-effects-forceblur-overlay
-      #       plasma-kde-config
-      #     ];
-      #
-      #     programs = {
-      #       ssh.startAgent = true;
-      #     };
-      #
-      #     stylix.fonts.sizes.applications = lib.mkForce 13;
-      #   };
-      #
-      #   niri.configuration = {
-      #     programs.niri = {
-      #       enable = true;
-      #       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
-      #     };
-      #   };
-      # };
+      specialisation = {
+        kde.configuration = {
+          imports = with self.nixosModules; [
+            stylix-base-config
+            stylix-font-config
+            stylix-plasma-config
+
+            kwin-effects-forceblur-overlay
+            plasma-kde-config
+          ];
+
+          programs = {
+            ssh.startAgent = true;
+          };
+
+          stylix.fonts.sizes.applications = lib.mkForce 11;
+          stylix.fonts.sizes.terminal = lib.mkForce 10;
+        };
+
+        niri.configuration = {
+          programs.niri = {
+            enable = true;
+            package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
+          };
+        };
+      };
 
       nixpkgs.hostPlatform = "x86_64-linux";
       nixpkgs.config.allowUnfree = true;
