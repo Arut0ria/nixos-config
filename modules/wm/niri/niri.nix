@@ -20,7 +20,7 @@
     {
       options = { };
       config = {
-        extraPackages =
+        runtimePkgs =
           with self'.packages;
           [
             zsh
@@ -43,6 +43,11 @@
             (lib.getExe self'.packages.noctalia)
           ];
 
+          cursor = {
+            xcursor-theme = "Saber Icon Theme";
+            xcursor-size = 32;
+          };
+
           input = {
             keyboard = {
               xkb = {
@@ -50,18 +55,41 @@
                 options = "grp:alt_shift_toggle,caps:escape";
               };
             };
+
             mouse = {
               accel-profile = "flat";
             };
+
             touchpad = {
               natural-scroll = _: { };
             };
+
+            focus-follows-mouse = _: { };
           };
 
           layout = {
             gaps = 5;
             focus-ring = {
-              width = 2;
+              on = _: { };
+              width = 1;
+            };
+
+            border = {
+              on = _: { };
+              width = 1;
+            };
+
+            shadow = {
+              on = _: { };
+              softness = 30;
+              spread = 5;
+              # offset = {
+              #   x = 0;
+              #   y = 5;
+              # };
+              draw-behind-window = true;
+              color = "#00000070";
+              # // inactive-color "#00000054"
             };
           };
 
@@ -92,7 +120,7 @@
                 blur = true;
                 xray = false;
               };
-              geometry-corner-radius = 20;
+              geometry-corner-radius = 10;
               clip-to-geometry = true;
             }
           ];
@@ -114,6 +142,7 @@
 
             "Mod+Ctrl+Right".focus-column-right = _: { };
             "Mod+Ctrl+Left".focus-column-left = _: { };
+
             "Mod+Ctrl+Up".focus-workspace-up = _: { };
             "Mod+Ctrl+Down".focus-workspace-down = _: { };
 
