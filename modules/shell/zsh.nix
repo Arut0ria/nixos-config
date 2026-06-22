@@ -45,7 +45,7 @@
           fastfetch_image = pkgs.fastfetch.override { imageSupport = true; };
         in
         {
-          extraPackages = with pkgs; [
+          runtimePkgs = with pkgs; [
             git
             zsh-powerlevel10k
             chafa

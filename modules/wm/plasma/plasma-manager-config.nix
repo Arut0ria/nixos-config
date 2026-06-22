@@ -172,21 +172,18 @@
           "kwinrc"."MouseBindings"."CommandAllWheel" = "Change opacity";
 
           # Blur config
-          "kwinrc"."Effect-blurplus"."forceblurEnabled" = true;
-          "kwinrc"."Effect-blurplus"."BlurDecorations" = true;
-          "kwinrc"."Effect-blurplus"."BlurMatching" = false;
-          "kwinrc"."Effect-blurplus"."BlurMenus" = true;
-          "kwinrc"."Effect-blurplus"."BlurNonMatching" = true;
-          "kwinrc"."Effect-blurplus"."BlurStrength" = 8;
-          "kwinrc"."Effect-blurplus"."BottomCornerRadius" = 2;
-          "kwinrc"."Effect-blurplus"."DockCornerRadius" = 2;
-          "kwinrc"."Effect-blurplus"."MenuCornerRadius" = 2;
-          "kwinrc"."Effect-blurplus"."NoiseStrength" = 4;
-          "kwinrc"."Effect-blurplus"."TopCornerRadius" = 2;
-          "kwinrc"."Effect-blurplus"."WindowClasses" = "kitty\nxwaylandvideobridge";
+          "kwinrc"."Effect-better-blur-dx"."BlurDecorations" = true;
+          "kwinrc"."Effect-better-blur-dx"."BlurDocks" = true;
+          "kwinrc"."Effect-better-blur-dx"."BlurMatching" = false;
+          "kwinrc"."Effect-better-blur-dx"."BlurMenus" = true;
+          "kwinrc"."Effect-better-blur-dx"."BlurNonMatching" = true;
+          "kwinrc"."Effect-better-blur-dx"."BlurStrength" = 5;
+          "kwinrc"."Effect-better-blur-dx"."NoiseStrength" = 2;
+          "kwinrc"."Effect-better-blur-dx"."RefractionEdgeSize" = 0;
+          "kwinrc"."Effect-better-blur-dx"."WindowClasses" = "";
         }
         // lib.optionalAttrs (pkgs ? kwin-effects-forceblur) {
-          "kwinrc"."Plugins"."forceblurEnabled" = true;
+          "kwinrc"."Plugins"."better_blur_dxEnabled" = true;
         };
       };
 

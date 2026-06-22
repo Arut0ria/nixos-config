@@ -1,5 +1,5 @@
-require("nvim-treesitter.configs").setup({
-    folding = { enable = true },
-    highlight = { enable = true },
-    indent = { enable = true },
+require("nvim-treesitter.config").setup({
+	folding = { enable = true },
+	highlight = { enable = true },
+	indent = { enable = true },
 })

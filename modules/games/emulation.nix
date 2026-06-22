@@ -52,7 +52,7 @@
             (lib.optionals config.rpcs3-enable [ rpcs3 ])
             (lib.optionals config.pcsx2-enable [ pcsx2 ])
             (lib.optionals config.ryubing-enable [ ryubing ])
-            [ melonDS ]
+            [ melonds ]
           ]
         );
       };

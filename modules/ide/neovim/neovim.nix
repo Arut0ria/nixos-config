@@ -18,7 +18,7 @@
       };
 
       config = {
-        extraPackages = with pkgs; [
+        runtimePkgs = with pkgs; [
           ripgrep
           nixd
           nixfmt
