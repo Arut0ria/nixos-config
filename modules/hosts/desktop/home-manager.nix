@@ -21,15 +21,11 @@
         backupFileExtension = "bak";
         overwriteBackup = true;
 
-        sharedModules = [
-          inputs.plasma-manager.homeModules.plasma-manager
-        ];
-
         users.${me.username} = {
           home = {
             username = "${me.username}";
             homeDirectory = "/home/${me.username}";
-            stateVersion = "25.11";
+            stateVersion = "26.05";
           };
 
           # Overrides
@@ -48,6 +44,26 @@
             firefox
             kitty-config
           ];
+        };
+      };
+
+      specialisation = {
+        kde.configuration = {
+          home-manager = {
+            sharedModules = [
+              inputs.plasma-manager.homeModules.plasma-manager
+            ];
+          };
+        };
+
+        niri.configuration = {
+          home-manager = {
+            users.${me.username} = {
+              imports = with self.homeModules; [
+                niri-home-config
+              ];
+            };
+          };
         };
       };
     };

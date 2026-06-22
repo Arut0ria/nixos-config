@@ -17,12 +17,12 @@
     {
       imports = with self.nixosModules; [
         # Modules
-        stylix-base-config
-        stylix-font-config
-        stylix-plasma-config
-
-        kwin-effects-forceblur-overlay
-        plasma-kde-config
+        # stylix-base-config
+        # stylix-font-config
+        # stylix-plasma-config
+        #
+        # kwin-effects-forceblur-overlay
+        # plasma-kde-config
 
         french-locale
 
@@ -41,6 +41,8 @@
         steam
 
         ai-module
+
+        keychron
       ];
 
       nix.settings = {
@@ -130,9 +132,9 @@
           playerctl
 
           vulkan-tools
-          wineWowPackages.stable
+          wineWow64Packages.stable
           winetricks
-          wineWowPackages.waylandFull
+          wineWow64Packages.waylandFull
 
           gimp
           inkscape
@@ -210,34 +212,38 @@
 
       security.polkit.enable = true;
 
-      # specialisation = {
-      #   kde.configuration = {
-      #     imports = with self.nixosModules; [
-      #       stylix-base-config
-      #       stylix-font-config
-      #       stylix-plasma-config
-      #
-      #       kwin-effects-forceblur-overlay
-      #       plasma-kde-config
-      #     ];
-      #
-      #     programs = {
-      #       ssh.startAgent = true;
-      #     };
-      #
-      #     stylix.fonts.sizes.applications = lib.mkForce 13;
-      #   };
-      #
-      #   niri.configuration = {
-      #     programs.niri = {
-      #       enable = true;
-      #       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
-      #     };
-      #   };
-      # };
+      specialisation = {
+        kde.configuration = {
+          imports = with self.nixosModules; [
+            stylix-base-config
+            stylix-font-config
+            stylix-plasma-config
+
+            kwin-effects-forceblur-overlay
+            plasma-kde-config
+          ];
+
+          programs = {
+            ssh.startAgent = true;
+          };
+
+          stylix.fonts.sizes.applications = lib.mkForce 13;
+        };
+
+        niri.configuration = {
+          imports = with self.nixosModules; [
+            niri-display-manager
+          ];
+
+          programs.niri = {
+            enable = true;
+            package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
+          };
+        };
+      };
 
       nixpkgs.hostPlatform = "x86_64-linux";
       nixpkgs.config.allowUnfree = true;
-      system.stateVersion = "25.11";
+      system.stateVersion = "26.05";
     };
 }
