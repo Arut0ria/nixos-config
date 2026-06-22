@@ -11,17 +11,28 @@
     {
 
       config = {
-        # Qemu and docker packages
+        # Qemu, docker and other packages
         environment.systemPackages = with pkgs; [
           qemu
           quickemu
-          docker
+          # docker
+
+          distrobox
+          distrobox-tui
+          podman-compose
         ];
 
         virtualisation = {
-          docker = {
+          # docker = {
+          #   enable = lib.mkDefault true;
+          #   storageDriver = lib.mkDefault "btrfs";
+          # };
+
+          podman = {
             enable = lib.mkDefault true;
-            storageDriver = lib.mkDefault "btrfs";
+            dockerCompat = lib.mkDefault true;
+            defaultNetwork.settings.dns_enabled = true;
+
           };
 
           libvirtd.enable = lib.mkDefault true;
