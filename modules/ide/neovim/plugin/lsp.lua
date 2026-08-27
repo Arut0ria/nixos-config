@@ -70,6 +70,25 @@ local servers = {
 			},
 		},
 	},
+	solargraph = {
+		cmd = { "solargraph", "stdio" },
+		filetypes = { "ruby" },
+		root_markers = { ".solargraph.yml", "Gemfile", ".git" },
+		env = {
+			BUNDLE_GEMFILE = vim.fn.getcwd() .. "/Gemfile",
+		},
+		settings = {
+			solargraph = {
+				autoformat = true,
+				completion = true,
+				diagnostic = true,
+				folding = true,
+				references = true,
+				rename = true,
+				symbols = true,
+			},
+		},
+	},
 }
 
 for server_name, cfg in pairs(servers) do

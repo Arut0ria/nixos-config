@@ -11,6 +11,7 @@ require("conform").setup({
 		cpp = { "clang-format" },
 		c = { "clang-format" },
 		lua = { "stylua" },
+		ruby = { "rubocop" },
 	},
 	log_level = vim.log.levels.WARN,
 })
