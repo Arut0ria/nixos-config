@@ -59,15 +59,21 @@
             let
               getagal = self.packages.${pkgs.stdenv.hostPlatform.system}.getagal;
               fastfetch = lib.getExe fastfetch_image;
+              chafa = lib.getExe pkgs.chafa;
+              check-pixel = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.check-pixel-support;
             in
             {
               fs = ''
                 img_path=$(${lib.getExe getagal} -s ${getagal}/share/images -n $image_height -p "$pattern")
 
-                if [ -n "$KITTY_WINDOW_ID" ] || [ "$TERM" = "xterm-kitty" ]; then
-                  ${fastfetch} --kitty-direct "$img_path"
+                if ${check-pixel}; then
+                  if [ -n "$KITTY_WINDOW_ID" ] || [ "$TERM" = "xterm-kitty" ]; then
+                    ${fastfetch} --logo "$img_path" --logo-type kitty-direct
+                  else
+                    ${fastfetch} --logo "$img_path" --logo-type chafa --chafa-symbols braille --chafa-fg-only
+                  fi
                 else
-                  ${fastfetch} --chafa "$img_path" --chafa-symbols braille --chafa-fg-only
+                  ${fastfetch} --logo-type file --logo <(${chafa} --size x20 --symbols braille --fg-only "$img_path")
                 fi
               '';
             };
