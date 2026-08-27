@@ -1,13 +1,26 @@
-{ inputs, self, ... }:
 {
-  flake.modules.neovim =
-    {
-      config,
-      lib,
-      wlib,
-      pkgs,
+  inputs,
+  self,
+  moduleWithSystem,
+  ...
+}:
+{
+  flake.modules.neovim = moduleWithSystem (
+    perSystem@{
+      # system,
+      inputs',
+      self',
       ...
     }:
+    nixos@{
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      ressources = self'.packages.ressources;
+      pkgs-unstable = inputs'.nixpkgs-unstable.legacyPackages;
+    in
     {
       options = {
         impure = lib.mkOption {
@@ -18,36 +31,39 @@
       };
 
       config = {
-        runtimePkgs = with pkgs; [
-          ripgrep
-          nixd
-          nixfmt
-          stylua
-          tree-sitter
-          lazygit
+        runtimePkgs =
+          with pkgs;
+          [
+            ripgrep
+            nixd
+            nixfmt
+            stylua
+            tree-sitter
+            lazygit
 
-          clang-tools
-          pyright
-          ruff
-          # eslint_d
+            clang-tools
+            pyright
+            ruff
 
-          lua-language-server
-          astro-language-server
-          svelte-language-server
-          typescript-language-server
-          vscode-css-languageserver
-          tailwindcss-language-server
+            lua-language-server
+            svelte-language-server
+            typescript-language-server
+            vscode-css-languageserver
+            tailwindcss-language-server
 
-          self.packages.${pkgs.stdenv.hostPlatform.system}.ressources
-        ];
+            # Ruby packages
+            solargraph # lsp
+            rubocop # formatter
 
-        env =
-          let
-            res = self.packages.${pkgs.stdenv.hostPlatform.system}.ressources;
-          in
-          {
-            HEADER_PATH = "${res}/share/header.ansi";
-          };
+            ressources
+          ]
+          ++ (with pkgs-unstable; [
+            astro-language-server
+          ]);
+
+        env = {
+          HEADER_PATH = "${ressources}/share/header.ansi";
+        };
 
         # specs.snacks = {
         #   before = [ "INIT_MAIN" ];
@@ -87,7 +103,8 @@
           ];
         };
       };
-    };
+    }
+  );
 
   perSystem =
     { pkgs, ... }:
