@@ -37,6 +37,7 @@
         crypted-root = {
           device = "/dev/disk/by-uuid/8917ae7a-b130-4314-94a6-dd3cf1032e6f";
           preLVM = true;
+          allowDiscards = true;
         };
       };
 
@@ -76,7 +77,7 @@
       # Shared disk definitions (dual boot)
       fileSystems."/media/Data1" = {
         device = "/dev/disk/by-label/Data1";
-        fsType = "ntfs-3g";
+        fsType = "ntfs3";
         options = [
           "rw"
           "uid=1000"
@@ -85,7 +86,7 @@
 
       fileSystems."/media/Data2" = {
         device = "/dev/disk/by-label/Data2";
-        fsType = "ntfs-3g";
+        fsType = "ntfs3";
         options = [
           "rw"
           "uid=1000"
@@ -94,10 +95,11 @@
 
       fileSystems."/media/Data3" = {
         device = "/dev/disk/by-label/Data3";
-        fsType = "ntfs-3g";
+        fsType = "ntfs3";
         options = [
           "rw"
           "uid=1000"
+          "force"
         ];
       };
 
