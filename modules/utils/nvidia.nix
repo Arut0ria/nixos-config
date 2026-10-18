@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.nixosModules.nvidia-config =
-    { config, ... }:
+    { config, lib, ... }:
     {
       config = {
         hardware.graphics = {
@@ -10,7 +10,11 @@
           enable = true;
         };
 
-        boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+        boot.kernelParams = [
+          "nvidia.NVreg_EnableResizableBar=1"
+          "nvidia-drm.modeset=1"
+          "nvidia-drm.fbdev=1"
+        ];
 
         hardware.nvidia = {
           # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
@@ -22,13 +26,22 @@
           #   persistencedSha256 = "sha256-G1V7JtHQbfnSRfVjz/LE2fYTlh9okpCbE4dfX9oYSg8=";
           # };
 
-          package = config.boot.kernelPackages.nvidiaPackages.stable;
+          # package = config.boot.kernelPackages.nvidiaPackages.stable;
+          # package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+
+          package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+            version = "615.71.09";
+            sha256_64bit = "sha256-zc7tIrvrYSSNGm3qvCWWZz46ZQFpjucayNL9wo87cP4=";
+            settingsSha256 = "sha256-LK1LU8mDkM/XVRKPBtuOZh9nIP/lGFLAJnmasEX8jhg=";
+            openSha256 = "sha256-3gByMYIwFzRaLdDG+roCEOuKRRJDrljG9AlLnRZTirM=";
+            persistencedSha256 = "sha256-615.71.09-fake-hash-for-nix-build-step==";
+          };
 
           modesetting.enable = true;
           powerManagement = {
             enable = true;
           };
-          open = false;
+          open = true;
           nvidiaSettings = true;
         };
 
@@ -36,6 +49,7 @@
         environment.sessionVariables = {
           GBM_BACKEND = "nvidia-drm";
           __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+          NIXOS_OZONE_WL = "1";
         };
 
         services.xserver.videoDrivers = [ "nvidia" ];
