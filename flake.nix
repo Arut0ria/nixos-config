@@ -29,11 +29,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # kwin-effects-better_blur_dx = {
-    #   url = "github:xarblu/kwin-effects-better-blur-dx";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
     kwin-effects-forceblur = {
       url = "github:xarblu/kwin-effects-better-blur-dx";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,15 +39,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # nvf = {
-    #   url = "github:NotAShelf/nvf/v0.8";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-    #
-    # nixvim = {
-    #   url = "github:nix-community/nixvim/nixos-25.11";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    matugen = {
+      url = "github:InioX/Matugen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
