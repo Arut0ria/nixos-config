@@ -43,6 +43,8 @@
             discord
             firefox
             kitty-config
+
+            matugen
           ];
         };
       };
@@ -61,6 +63,16 @@
             users.${me.username} = {
               imports = with self.homeModules; [
                 niri-home-config
+              ];
+            };
+          };
+        };
+
+        hyprland.configuration = {
+          home-manager = {
+            users.${me.username} = {
+              imports = with self.homeModules; [
+                matugen
               ];
             };
           };

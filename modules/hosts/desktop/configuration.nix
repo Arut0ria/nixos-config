@@ -16,14 +16,6 @@
     in
     {
       imports = with self.nixosModules; [
-        # Modules
-        # stylix-base-config
-        # stylix-font-config
-        # stylix-plasma-config
-        #
-        # kwin-effects-forceblur-overlay
-        # plasma-kde-config
-
         french-locale
 
         dlna
@@ -238,6 +230,17 @@
           programs.niri = {
             enable = true;
             package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
+          };
+        };
+
+        hyprland.configuration = {
+          environment.systemPackages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
+            hyprland
+          ];
+
+          programs.hyprland = {
+            enable = true;
+            package = self.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
           };
         };
       };
