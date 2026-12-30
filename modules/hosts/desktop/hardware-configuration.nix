@@ -116,7 +116,7 @@
       zramSwap = {
         enable = true;
         algorithm = "zstd";
-        memoryPercent = 80;
+        memoryPercent = 50;
       };
 
       hardware = {
