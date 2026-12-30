@@ -50,6 +50,7 @@
             typescript-language-server
             vscode-css-languageserver
             tailwindcss-language-server
+            kdePackages.qtdeclarative
 
             # Ruby packages
             solargraph # lsp
@@ -90,6 +91,7 @@
             nvim-lspconfig
             telescope-nvim
             nvim-colorizer-lua
+            vim-sleuth
 
             catppuccin-nvim
           ];

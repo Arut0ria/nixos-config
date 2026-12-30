@@ -1,13 +1,13 @@
 local g = vim.g
 local o = vim.opt
 
-g.mapleader = ' '
-g.maplocalleader = ' '
+g.mapleader = " "
+g.maplocalleader = " "
 
 o.relativenumber = true
 o.number = true
 o.clipboard = "unnamedplus"
-o.wrap = false;
+o.wrap = false
 o.termguicolors = true
 o.colorcolumn = "80"
 o.encoding = "utf-8"
@@ -26,3 +26,8 @@ o.smartindent = true
 
 -- Status line (window sep.)
 o.laststatus = 3
+
+-- Folds
+o.foldmethod = "expr"
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Requires treesitter
+o.foldlevel = 99 -- Don't fold by default

@@ -89,6 +89,10 @@ local servers = {
 			},
 		},
 	},
+	qmlls = {
+		cmd = { "qmlls", "-E" },
+		root_markers = { ".git", ".qmlls.ini" },
+	},
 }
 
 for server_name, cfg in pairs(servers) do
