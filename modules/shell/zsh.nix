@@ -73,7 +73,7 @@
                     ${fastfetch} --logo "$img_path" --logo-type chafa --chafa-symbols braille --chafa-fg-only
                   fi
                 else
-                  ${fastfetch} --logo-type file --logo <(${chafa} --size x20 --symbols braille --fg-only "$img_path")
+                  ${fastfetch} --logo-type file --logo <(${chafa} --format symbols --size x20 --symbols braille --fg-only "$img_path")
                 fi
               '';
             };
