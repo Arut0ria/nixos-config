@@ -40,7 +40,7 @@
 
         settings = {
           spawn-at-startup = [
-            (lib.getExe self'.packages.noctalia)
+            # (lib.getExe self'.packages.noctalia)
           ];
 
           cursor = {
