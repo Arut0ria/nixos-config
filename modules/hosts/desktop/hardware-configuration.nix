@@ -36,7 +36,7 @@
       boot.initrd.luks.devices = {
         crypted-root = {
           device = "/dev/disk/by-uuid/8917ae7a-b130-4314-94a6-dd3cf1032e6f";
-          preLVM = true;
+          # preLVM = true;
           allowDiscards = true;
         };
       };

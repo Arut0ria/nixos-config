@@ -45,10 +45,7 @@
       boot = {
         kernelPackages = pkgs.linuxPackages_zen;
         kernelModules = [ "kvm-amd" ];
-        kernelParams = [
-          "nvidia-drm.fbdev=1"
-          # "NVreg_EnableGpuFirmware=0"
-        ];
+        kernelParams = [ ];
 
         extraModulePackages = [ ];
 
@@ -66,7 +63,7 @@
         ];
 
         initrd = {
-          systemd.enable = true;
+          # systemd.enable = true;
           kernelModules = [ ];
           availableKernelModules = [
             "nvme"
@@ -82,6 +79,11 @@
           enable = true;
           pkiBundle = "/var/lib/sbctl";
         };
+      };
+
+      systemd.coredump.settings.Coredump = {
+        MaxUse = "2G";
+        KeepFree = "5G";
       };
 
       # Network config
@@ -247,6 +249,6 @@
 
       nixpkgs.hostPlatform = "x86_64-linux";
       nixpkgs.config.allowUnfree = true;
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
     };
 }

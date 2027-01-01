@@ -25,7 +25,7 @@
           home = {
             username = "${me.username}";
             homeDirectory = "/home/${me.username}";
-            stateVersion = "26.05";
+            stateVersion = "26.11";
           };
 
           # Overrides
